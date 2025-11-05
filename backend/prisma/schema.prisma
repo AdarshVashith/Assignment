@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  passwordHash String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  events        Event[]
+  requestsSent   SwapRequest[] @relation("requester")
+  requestsReceived SwapRequest[] @relation("responder")
+
+  @@index([email])
+  @@index([createdAt])
+}
+
+model Event {
+  id        String   @id @default(cuid())
+  title     String
+  startTime DateTime
+  endTime   DateTime
+  status    EventStatus @default(BUSY)
+  ownerId   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  owner         User @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  mySlotSwaps   SwapRequest[] @relation("mySlot")
+  theirSlotSwaps SwapRequest[] @relation("theirSlot")
+
+  @@index([ownerId])
+  @@index([status])
+  @@index([startTime])
+  @@index([endTime])
+}
+
+model SwapRequest {
+  id          String   @id @default(cuid())
+  mySlotId    String
+  theirSlotId String
+  requesterId String
+  responderId String
+  status      SwapRequestStatus @default(PENDING)
+  createdAt   DateTime @default(now())
+  decidedAt   DateTime?
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  mySlot      Event @relation("mySlot", fields: [mySlotId], references: [id], onDelete: Cascade)
+  theirSlot   Event @relation("theirSlot", fields: [theirSlotId], references: [id], onDelete: Cascade)
+  requester   User  @relation("requester", fields: [requesterId], references: [id], onDelete: Cascade)
+  responder   User  @relation("responder", fields: [responderId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@index([requesterId])
+  @@index([responderId])
+  @@index([createdAt])
+  @@unique([mySlotId, theirSlotId, requesterId])
+}
+
+enum EventStatus {
+  BUSY
+  SWAPPABLE
+  SWAP_PENDING
+}
+
+enum SwapRequestStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  CANCELLED
+}

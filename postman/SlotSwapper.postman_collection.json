@@ -1,0 +1,308 @@
+{
+  "info": {
+    "name": "SlotSwapper API",
+    "description": "Collection for testing SlotSwapper peer-to-peer time-slot swapping platform",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Signup",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alice\",\n  \"email\": \"alice@example.com\",\n  \"password\": \"Alice123!\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/signup",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "auth", "signup"]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"alice@example.com\",\n  \"password\": \"Alice123!\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/login",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/me",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "auth", "me"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Events",
+      "item": [
+        {
+          "name": "List My Events",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/events",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "events"]
+            }
+          }
+        },
+        {
+          "name": "Create Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Team Meeting\",\n  \"startTime\": \"2025-11-15T10:00:00Z\",\n  \"endTime\": \"2025-11-15T11:00:00Z\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/events",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "events"]
+            }
+          }
+        },
+        {
+          "name": "Update Event (Mark SWAPPABLE)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"SWAPPABLE\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/events/{{EVENT_ID}}",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "events", "{{EVENT_ID}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Event",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/events/{{EVENT_ID}}",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "events", "{{EVENT_ID}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Swaps",
+      "item": [
+        {
+          "name": "List Swappable Slots",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/swappable-slots",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "swappable-slots"]
+            }
+          }
+        },
+        {
+          "name": "Create Swap Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mySlotId\": \"{{MY_SLOT_ID}}\",\n  \"theirSlotId\": \"{{THEIR_SLOT_ID}}\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/swap-request",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "swap-request"]
+            }
+          }
+        },
+        {
+          "name": "Accept Swap Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accept\": true\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/swap-response/{{SWAP_REQUEST_ID}}",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "swap-response", "{{SWAP_REQUEST_ID}}"]
+            }
+          }
+        },
+        {
+          "name": "Reject Swap Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accept\": false\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/swap-response/{{SWAP_REQUEST_ID}}",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "swap-response", "{{SWAP_REQUEST_ID}}"]
+            }
+          }
+        },
+        {
+          "name": "List My Swap Requests",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/swap-requests",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "swap-requests"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "BASE_URL",
+      "value": "http://localhost:4000",
+      "type": "string"
+    },
+    {
+      "key": "TOKEN",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "EVENT_ID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "MY_SLOT_ID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "THEIR_SLOT_ID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "SWAP_REQUEST_ID",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
